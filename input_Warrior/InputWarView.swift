@@ -13,28 +13,25 @@ struct InputWarView: View {
     @State var uInput = ""
     @State var correctInput = false
     @State var correctinaerow = 0
+    @State var highScore = 0
     
     var body: some View {
         VStack {
             // Upper half of the screen
             VStack {
+                Text("Best Score \(highScore)")
                 Text(" Score \(correctinaerow)")
                     .font(.title)
                 Spacer()
-
                 Spacer()
             }
             
             // Center?
             VStack {
-                strataDisplay(stratacall: randomStrategem)
-                HStack{
-                    Text(convertToArrows(uInput))
-                        .padding()
-                        .font(.title2)
-                        .frame(height: 20)
-                }
-                .background(Color.yellow)
+                strataDisplay(
+                    stratacall: randomStrategem,
+                    userInput: uInput
+                )
             }
             
             // Lower half of the screen
@@ -94,6 +91,9 @@ struct InputWarView: View {
             uInput = ""
             correctinaerow = 0
         }
+        if (correctinaerow > highScore){
+            highScore = correctinaerow
+        }
     }
 }
 
@@ -127,12 +127,23 @@ struct NumberButton: View {
 
 struct strataDisplay: View {
     let stratacall: Stratagem
+    let userInput: String
+
     var body: some View {
         VStack(alignment: .center, spacing: 25) {
-            Text("\(stratacall.title)")
+            Text(stratacall.title)
                 .font(.largeTitle)
-            Text("\(convertToArrows(stratacall.input))")
-                .font(.title)
+
+            HStack(spacing: 10) {
+                ForEach(Array(stratacall.input.enumerated()), id: \.offset) { index, character in
+
+                    Text(convertToArrows(String(character)))
+                        .font(.title)
+                        .foregroundColor(
+                            index < userInput.count ? .green : .primary
+                        )
+                }
+            }
         }
     }
 }
