@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct input_WarriorApp: App {
+struct strata_Warrior: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

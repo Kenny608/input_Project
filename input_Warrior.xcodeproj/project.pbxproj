@@ -19,7 +19,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		ED16773E2BBF8652002B2F12 /* input_Warrior.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = input_Warrior.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED16773E2BBF8652002B2F12 /* Input Project.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Input Project.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED1677412BBF8652002B2F12 /* input_WarriorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = input_WarriorApp.swift; sourceTree = "<group>"; };
 		ED1677432BBF8652002B2F12 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		ED1677452BBF8653002B2F12 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -54,7 +54,7 @@
 		ED16773F2BBF8652002B2F12 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				ED16773E2BBF8652002B2F12 /* input_Warrior.app */,
+				ED16773E2BBF8652002B2F12 /* Input Project.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -101,7 +101,7 @@
 			);
 			name = input_Warrior;
 			productName = input_Warrior;
-			productReference = ED16773E2BBF8652002B2F12 /* input_Warrior.app */;
+			productReference = ED16773E2BBF8652002B2F12 /* Input Project.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -112,7 +112,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1530;
-				LastUpgradeCheck = 1530;
+				LastUpgradeCheck = 1540;
 				TargetAttributes = {
 					ED16773D2BBF8652002B2F12 = {
 						CreatedOnToolsVersion = 15.3;
@@ -201,6 +201,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -262,6 +263,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -289,6 +291,7 @@
 				CODE_SIGN_ENTITLEMENTS = input_Warrior/input_Warrior.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"input_Warrior/Preview Content\"";
 				DEVELOPMENT_TEAM = 2N3K33KLKM;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -310,7 +313,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 14.4;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.swiftcount.input-Warrior";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = "Input Project";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -327,6 +330,7 @@
 				CODE_SIGN_ENTITLEMENTS = input_Warrior/input_Warrior.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"input_Warrior/Preview Content\"";
 				DEVELOPMENT_TEAM = 2N3K33KLKM;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -348,7 +352,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 14.4;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.swiftcount.input-Warrior";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = "Input Project";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SWIFT_EMIT_LOC_STRINGS = YES;
