@@ -13,49 +13,28 @@ struct InputWarView: View {
     @State var uInput = ""
     @State var correctInput = false
     @State var correctinaerow = 0
-    @State var pFeedback = ""
     
     var body: some View {
         VStack {
             // Upper half of the screen
             VStack {
-                Text(" Stratagems in a row \(correctinaerow)")
+                Text(" Score \(correctinaerow)")
                     .font(.title)
                 Spacer()
-                Text("\(pFeedback)")
-                    .font(.title2)
+
                 Spacer()
             }
             
             // Center?
             VStack {
                 strataDisplay(stratacall: randomStrategem)
-                
-                Button(action: {
-                    randomStrategem = StrataBase.randomElement()!
-                    uInput = ""
-                    correctInput = randomStrategem.input.hasPrefix(uInput)
-                    correctinaerow = 0
-                    pFeedback = "You Got The Last One Wrong"
-                }) {
-                    Text("Reset")
+                HStack{
+                    Text(convertToArrows(uInput))
+                        .padding()
+                        .font(.title2)
+                        .frame(height: 20)
                 }
-                .padding()
-                Text("\(uInput)")
-                    .font(.title2)
-                
-                if (uInput != ""){
-                    if correctInput {
-                        Text("Correct")
-                            .foregroundColor(.green)
-                    } else {
-                        Text("Wrong")
-                            .foregroundColor(.red)
-                    }
-                }
-                else{
-                    
-                }
+                .background(Color.yellow)
             }
             
             // Lower half of the screen
@@ -97,8 +76,6 @@ struct InputWarView: View {
                     })
                     Spacer()
                 }
-                
-                Spacer()
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -106,18 +83,30 @@ struct InputWarView: View {
     
     func updateCorrectness() {
         correctInput = randomStrategem.input.hasPrefix(uInput)
-        
-        if(pFeedback != ""){
-            pFeedback = ""
-        }
         if (randomStrategem.input == uInput)
         {
             randomStrategem = StrataBase.randomElement()!
             uInput = ""
             correctinaerow += 1
-            pFeedback = "You Got The Previous One Right!"
+        }
+        else if(!correctInput) {
+            randomStrategem = StrataBase.randomElement()!
+            uInput = ""
+            correctinaerow = 0
         }
     }
+}
+
+func convertToArrows(_ input: String) -> String {
+    return input.map { character in
+        switch character {
+        case "1": return "↑"
+        case "2": return "↓"
+        case "3": return "←"
+        case "4": return "→"
+        default: return "?"
+        }
+    }.joined(separator: " ")
 }
 
 struct NumberButton: View {
@@ -126,7 +115,7 @@ struct NumberButton: View {
     
     var body: some View {
         Button(action: buttonAction) {
-            Text(number)
+            Text(convertToArrows(number))
                 .font(.title)
                 .foregroundColor(.white)
         }
@@ -138,12 +127,11 @@ struct NumberButton: View {
 
 struct strataDisplay: View {
     let stratacall: Stratagem
-    
     var body: some View {
         VStack(alignment: .center, spacing: 25) {
             Text("\(stratacall.title)")
                 .font(.largeTitle)
-            Text("\(stratacall.input)")
+            Text("\(convertToArrows(stratacall.input))")
                 .font(.title)
         }
     }
