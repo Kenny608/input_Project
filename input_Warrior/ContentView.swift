@@ -8,14 +8,32 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var Darkmode = false
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello HELLDIVERS!")
+        TabView {
+            HomeView()
+                .tabItem {
+                    Image(systemName: "1.circle")
+                    Text("Home")
+                }
+            StratagemView()
+                .tabItem {
+                    Image(systemName: "2.circle")
+                    Text("Strataview")
+                }
+            InputWarView()
+                .tabItem {
+                    Image(systemName: "3.circle")
+                    Text("InputWar")
+                }
+            SettingsView(isDarkMode: $Darkmode)
+                .tabItem {
+                    Image(systemName: "4.circle")
+                    Text("Settings")
+                }
         }
-        .padding()
+        .environment(\.colorScheme, Darkmode ? .dark : .light)
     }
 }
 
