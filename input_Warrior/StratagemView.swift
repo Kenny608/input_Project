@@ -26,7 +26,7 @@ struct MyListItem: View {
         VStack(alignment: .leading) {
             Text("\(title)")
                 .font(.headline)
-            Text("\(input)")
+            Text(convertToArrows(input))
                 .font(.subheadline)
                 .foregroundColor(.gray)
         }
