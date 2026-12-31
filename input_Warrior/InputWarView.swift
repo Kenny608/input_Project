@@ -14,14 +14,42 @@ struct InputWarView: View {
     @State var correctInput = false
     @State var correctinaerow = 0
     @State var highScore = 0
+    @State var animationTrigger1 = false // best score
+    @State var animationTrigger2 = false // normal score
+    @State var animationTrigger3 = false // stratagem
+    @State var isDoneAnimating1 = true
+    @State var isDoneAnimating2 = true
+    @State var isDoneAnimating3 = true
     
     var body: some View {
         VStack {
             // Upper half of the screen
             VStack {
-                Text("Best Score \(highScore)")
-                Text(" Score \(correctinaerow)")
-                    .font(.title)
+                HStack{
+                    Text("Best Score")
+                    Text("\(highScore)")
+                        .rotation3DEffect(isDoneAnimating1 ? .degrees(360) : .degrees(0),axis: (1, 0, 0))
+                        .onChange(of: animationTrigger1){
+                            isDoneAnimating1 = false // set to the beggining "false" state right away
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.2)){
+                                isDoneAnimating1 = true
+                            }
+                        }
+                }
+                .font(.title)
+                .padding()
+                HStack{
+                    Text(" Score")
+                    Text("\(correctinaerow)")
+                        .rotation3DEffect(isDoneAnimating2 ? .degrees(360) : .degrees(0),axis: (1, 0, 0))
+                        .onChange(of: animationTrigger2){
+                            isDoneAnimating2 = false // set to the beggining "false" state right away
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.2)){
+                                isDoneAnimating2 = true
+                            }
+                        }
+                }
+                .font(.title2)
                 Spacer()
                 Spacer()
             }
@@ -32,6 +60,14 @@ struct InputWarView: View {
                     stratacall: randomStrategem,
                     userInput: uInput
                 )
+                //.animation(.default, value: animationTrigger)
+                .scaleEffect(isDoneAnimating3 ? 1.0 : 0.6) // animate to 1.0
+                .onChange(of: animationTrigger3){
+                    isDoneAnimating3 = false // set to the beggining "false" state right away
+                    withAnimation(.spring(response: 0.3, dampingFraction: 0.4)){
+                        isDoneAnimating3 = true
+                    }
+                }
             }
             
             // Lower half of the screen
@@ -85,14 +121,18 @@ struct InputWarView: View {
             randomStrategem = StrataBase.randomElement()!
             uInput = ""
             correctinaerow += 1
+            animationTrigger2.toggle()
         }
         else if(!correctInput) {
             randomStrategem = StrataBase.randomElement()!
             uInput = ""
             correctinaerow = 0
+            animationTrigger2.toggle()
+            animationTrigger3.toggle()
         }
         if (correctinaerow > highScore){
             highScore = correctinaerow
+            animationTrigger1.toggle()
         }
     }
 }

@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "ED16773D2BBF8652002B2F12"
-               BuildableName = "input_Warrior.app"
+               BuildableName = "Input Project.app"
                BlueprintName = "input_Warrior"
                ReferencedContainer = "container:input_Warrior.xcodeproj">
             </BuildableReference>
@@ -45,7 +45,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "ED16773D2BBF8652002B2F12"
-            BuildableName = "input_Warrior.app"
+            BuildableName = "Input Project.app"
             BlueprintName = "input_Warrior"
             ReferencedContainer = "container:input_Warrior.xcodeproj">
          </BuildableReference>
@@ -66,7 +66,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "ED16773D2BBF8652002B2F12"
-            BuildableName = "input_Warrior.app"
+            BuildableName = "Input Project.app"
             BlueprintName = "input_Warrior"
             ReferencedContainer = "container:input_Warrior.xcodeproj">
          </BuildableReference>
